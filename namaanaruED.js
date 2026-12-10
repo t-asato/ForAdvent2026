@@ -22,7 +22,11 @@
     if (lastFocus) lastFocus.focus();
   };
 
-  document.querySelectorAll('.shot').forEach((b) => b.addEventListener('click', () => open(b.dataset.n)));
+  document.querySelectorAll('.shot').forEach((b) => {
+    b.type = 'button';
+    if (!b.hasAttribute('aria-label')) b.setAttribute('aria-label', 'カット' + b.dataset.n + 'を拡大');
+    b.addEventListener('click', () => open(b.dataset.n));
+  });
   box.addEventListener('click', (e) => { if (e.target !== img) close(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !box.hidden) close(); });
 })();
